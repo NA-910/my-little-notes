@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>my little notes</title>
+<title>my notes</title>
 
 <style>
 * {
@@ -128,21 +128,21 @@ footer {
 <body>
 
 <header>
-  <h1>my little notes ♡</h1>
-  <p>my tiny space for little thoughts</p>
+  <h1>my-notes</h1>
+  <p>There is brightness even without saturation.</p>
 </header>
 
-<button id="addBtn">＋ new note</button>
+<button id="addBtn">＋ new memo</button>
 
 <div id="noteInput">
-  <input id="title" placeholder="タイトル ♡">
-  <textarea id="body" placeholder="ここにメモを書く..."></textarea>
-  <button class="saveBtn" id="saveBtn">save ♡</button>
+  <input id="title" placeholder="タイトル">
+  <textarea id="body" placeholder="入力欄…"></textarea>
+  <button class="saveBtn" id="saveBtn">save</button>
 </div>
 
 <div id="notes"></div>
 
-<footer>made with love ♡</footer>
+<footer>All MINE</footer>
 
 <script>
 const addBtn = document.getElementById("addBtn");
@@ -167,7 +167,7 @@ function renderNotes() {
     card.className = "note";
 
     const heading = document.createElement("h3");
-    heading.textContent = note.title || "untitled ♡";
+    heading.textContent = note.title || "untitled";
 
     const content = document.createElement("p");
     content.textContent = note.body;
@@ -184,7 +184,7 @@ function renderNotes() {
       titleInput.value = note.title;
       bodyInput.value = note.body;
       noteInput.style.display = "block";
-      saveBtn.textContent = "update ♡";
+      saveBtn.textContent = "update";
       window.scrollTo(0, 0);
     };
 
@@ -193,7 +193,7 @@ function renderNotes() {
     deleteBtn.textContent = "delete";
 
     deleteBtn.onclick = () => {
-      if (confirm("このメモを削除する？")) {
+      if (confirm("メモを削除しますか？")) {
         notes = notes.filter(n => n.id !== note.id);
         saveData();
         renderNotes();
@@ -209,7 +209,7 @@ addBtn.onclick = () => {
   editingId = null;
   titleInput.value = "";
   bodyInput.value = "";
-  saveBtn.textContent = "save ♡";
+  saveBtn.textContent = "save";
   noteInput.style.display =
     noteInput.style.display === "block" ? "none" : "block";
 };
@@ -219,7 +219,7 @@ saveBtn.onclick = () => {
   const body = bodyInput.value.trim();
 
   if (!title && !body) {
-    alert("メモを入力してね ♡");
+    alert("メモを入力");
     return;
   }
 
@@ -244,7 +244,7 @@ saveBtn.onclick = () => {
   bodyInput.value = "";
   editingId = null;
   noteInput.style.display = "none";
-  saveBtn.textContent = "save ♡";
+  saveBtn.textContent = "save";
 };
 
 renderNotes();
