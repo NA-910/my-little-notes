@@ -4,9 +4,251 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>my little notes</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 18px;
+  background: #fff8f7;
+  color: #6d565c;
+  font-family: sans-serif;
+}
+
+header {
+  text-align: center;
+  margin: 25px 0;
+}
+
+header h1 {
+  font-size: 26px;
+  color: #c78597;
+  letter-spacing: 1px;
+}
+
+header p {
+  font-size: 12px;
+  color: #b99ba4;
+}
+
+#addBtn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 18px;
+  background: #e8b9c7;
+  color: white;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+#noteInput {
+  display: none;
+  background: white;
+  padding: 18px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 3px 15px #eadcde;
+}
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #f0dfe3;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #6d565c;
+  background: #fffafa;
+}
+
+textarea {
+  height: 130px;
+  resize: vertical;
+}
+
+.saveBtn {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 12px;
+  background: #d8b8df;
+  color: white;
+  font-size: 15px;
+}
+
+#notes {
+  display: grid;
+  gap: 15px;
+}
+
+.note {
+  background: white;
+  padding: 18px;
+  border-radius: 20px;
+  box-shadow: 0 3px 15px #eadcde;
+  overflow-wrap: anywhere;
+}
+
+.note h3 {
+  margin-top: 0;
+  color: #c78597;
+}
+
+.note p {
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+
+.note small {
+  color: #c4aab1;
+}
+
+.deleteBtn {
+  border: none;
+  border-radius: 10px;
+  padding: 8px 12px;
+  background: #f7e5e9;
+  color: #a87787;
+  margin-top: 10px;
+}
+
+footer {
+  text-align: center;
+  font-size: 12px;
+  color: #c5a6af;
+  margin: 40px 0;
+}
+</style>
 </head>
+
 <body>
-<h1>my little notes ♡</h1>
-<p>ここから私のメモアプリが始まる！</p>
+
+<header>
+  <h1>my little notes ♡</h1>
+  <p>my tiny space for little thoughts</p>
+</header>
+
+<button id="addBtn">＋ new note</button>
+
+<div id="noteInput">
+  <input id="title" placeholder="タイトル ♡">
+  <textarea id="body" placeholder="ここにメモを書く..."></textarea>
+  <button class="saveBtn" id="saveBtn">save ♡</button>
+</div>
+
+<div id="notes"></div>
+
+<footer>made with love ♡</footer>
+
+<script>
+const addBtn = document.getElementById("addBtn");
+const noteInput = document.getElementById("noteInput");
+const titleInput = document.getElementById("title");
+const bodyInput = document.getElementById("body");
+const saveBtn = document.getElementById("saveBtn");
+const notesArea = document.getElementById("notes");
+
+let notes = JSON.parse(localStorage.getItem("myNotes") || "[]");
+let editingId = null;
+
+function saveData() {
+  localStorage.setItem("myNotes", JSON.stringify(notes));
+}
+
+function renderNotes() {
+  notesArea.innerHTML = "";
+
+  notes.forEach(note => {
+    const card = document.createElement("div");
+    card.className = "note";
+
+    const heading = document.createElement("h3");
+    heading.textContent = note.title || "untitled ♡";
+
+    const content = document.createElement("p");
+    content.textContent = note.body;
+
+    const date = document.createElement("small");
+    date.textContent = note.date;
+
+    const editBtn = document.createElement("button");
+    editBtn.className = "deleteBtn";
+    editBtn.textContent = "edit";
+
+    editBtn.onclick = () => {
+      editingId = note.id;
+      titleInput.value = note.title;
+      bodyInput.value = note.body;
+      noteInput.style.display = "block";
+      saveBtn.textContent = "update ♡";
+      window.scrollTo(0, 0);
+    };
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.className = "deleteBtn";
+    deleteBtn.textContent = "delete";
+
+    deleteBtn.onclick = () => {
+      if (confirm("このメモを削除する？")) {
+        notes = notes.filter(n => n.id !== note.id);
+        saveData();
+        renderNotes();
+      }
+    };
+
+    card.append(heading, content, date, editBtn, deleteBtn);
+    notesArea.appendChild(card);
+  });
+}
+
+addBtn.onclick = () => {
+  editingId = null;
+  titleInput.value = "";
+  bodyInput.value = "";
+  saveBtn.textContent = "save ♡";
+  noteInput.style.display =
+    noteInput.style.display === "block" ? "none" : "block";
+};
+
+saveBtn.onclick = () => {
+  const title = titleInput.value.trim();
+  const body = bodyInput.value.trim();
+
+  if (!title && !body) {
+    alert("メモを入力してね ♡");
+    return;
+  }
+
+  if (editingId !== null) {
+    const note = notes.find(n => n.id === editingId);
+    note.title = title;
+    note.body = body;
+    note.date = new Date().toLocaleString("ja-JP");
+  } else {
+    notes.unshift({
+      id: Date.now(),
+      title,
+      body,
+      date: new Date().toLocaleString("ja-JP")
+    });
+  }
+
+  saveData();
+  renderNotes();
+
+  titleInput.value = "";
+  bodyInput.value = "";
+  editingId = null;
+  noteInput.style.display = "none";
+  saveBtn.textContent = "save ♡";
+};
+
+renderNotes();
+</script>
+
 </body>
 </html>
