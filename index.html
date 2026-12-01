@@ -249,6 +249,16 @@ saveBtn.onclick = () => {
 
 renderNotes();
 </script>
-
+  
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(() => console.log("Offline mode ready!"))
+      .catch(error => console.error(error));
+  });
+}
+</script>
+  
 </body>
 </html>
