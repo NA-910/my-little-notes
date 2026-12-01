@@ -1,1 +1,1 @@
-# my-little-notes
+# my-notes
