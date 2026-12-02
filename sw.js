@@ -1,4 +1,4 @@
-const CACHE_NAME = "my-little-notes-v3";
+const CACHE_NAME = "my-little-notes-v4";
 
 const FILES = [
   "./",
